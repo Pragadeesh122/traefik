@@ -430,6 +430,13 @@ replace (
 	github.com/gorilla/mux => github.com/containous/mux v0.0.0-20250523120546-41b6ec3aed59
 )
 
+// Local copy of github.com/traefik/grpc-web carrying the trailers-only fix from
+// https://github.com/traefik/grpc-web/pull/4 (traefik/traefik#13842): copyTrailersToPayload
+// no longer appends an empty gRPC-Web trailer frame. A local replace (not a forked module) so
+// gomoddirectives accepts it without a replace-allow-list entry. Drop once the change is
+// released upstream and bump the require above instead.
+replace github.com/traefik/grpc-web => ./third_party/grpc-web
+
 // ambiguous import: found package github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common/http in multiple modules
 // tencentcloud uses monorepo with multimodule but the go.mod files are incomplete.
 exclude github.com/tencentcloud/tencentcloud-sdk-go v3.0.83+incompatible
